@@ -1,0 +1,214 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import CounterNumber from "./CounterNumber";
+
+type Stat = {
+  id: string;
+  value: string;
+  label: string;
+  theme: "dark" | "light";
+  src: string;
+  alt: string;
+  title?: string;
+  tags?: string[];
+};
+
+// Moving job types Moverscale configures in Google Local Services Ads.
+const MOVING_JOB_TYPES = [
+  "Local Moving",
+  "Long Distance Moving",
+  "Interstate Moving",
+  "Apartment Moving",
+  "House Moving",
+  "Office Moving",
+  "Commercial Moving",
+  "Packing Services",
+  "Unpacking Services",
+  "Loading & Unloading",
+  "Furniture Moving",
+  "Piano Moving",
+  "Senior Moving",
+  "Student Moving",
+  "Same-Day Moving",
+  "Labor-Only Moving",
+  "Storage Services",
+  "Furniture Assembly",
+  "Junk Removal",
+  "Specialty Item Moving",
+];
+
+const STATS: Stat[] = [
+  {
+    id: "card-2",
+    value: "400+",
+    label: "Trusted by service businesses working to improve local visibility.",
+    theme: "light",
+    src: "",
+    alt: "",
+    tags: MOVING_JOB_TYPES,
+  },
+  {
+    id: "card-3",
+    value: "24/7",
+    label: "Online moving quote and booking forms capture leads anytime, even after hours.",
+    theme: "dark",
+    src: "",
+    alt: "",
+    title: "Lead Capture",
+  },
+  {
+    id: "card-4",
+    value: "2",
+    label: "Your Google Local Services Ads and your website work together as one lead system.",
+    theme: "light",
+    src: "/images/svc_3d_gbp.png",
+    alt: "Website and Google 3D icons working together",
+    title: "Working Together",
+  },
+];
+
+export default function StatsCards() {
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    const cards = cardRefs.current;
+    if (cards.length === 0) return;
+
+    const targetProgress = [0, 0, 0];
+    const currentProgress = [0, 0, 0];
+    let rafId = 0;
+
+    const updateTargets = () => {
+      const viewportHeight = window.innerHeight;
+      const startFraction = 0.95;
+      const endFraction = 0.45;
+
+      cards.forEach((card, i) => {
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+
+        if (rect.bottom < 0 || rect.top <= endFraction * viewportHeight) {
+          targetProgress[i] = 1;
+          return;
+        }
+        if (rect.top > startFraction * viewportHeight) {
+          targetProgress[i] = 0;
+          return;
+        }
+
+        const currentFraction = rect.top / viewportHeight;
+        targetProgress[i] = (startFraction - currentFraction) / (startFraction - endFraction);
+      });
+    };
+
+    const tick = () => {
+      updateTargets();
+      cards.forEach((card, i) => {
+        if (!card) return;
+        currentProgress[i] += (targetProgress[i] - currentProgress[i]) * 0.15;
+        if (Math.abs(targetProgress[i] - currentProgress[i]) < 0.001) {
+          currentProgress[i] = targetProgress[i];
+        }
+        card.style.setProperty("--card-progress", currentProgress[i].toFixed(4));
+      });
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <section className="stats" aria-label="Results in numbers">
+      <div className="stats__grid">
+        {STATS.map((s, i) => (
+          <article
+            key={s.id}
+            data-index={i}
+            ref={(el) => {
+              cardRefs.current[i] = el;
+            }}
+            className={`stat stat--${s.id} ${
+              s.id === "card-2" ? "stat--full" : s.id === "card-3" ? "stat--wide" : "stat--narrow"
+            }`}
+            data-theme={s.theme}
+          >
+            {/* 3D Render Media Asset */}
+            <div className="stat__media-wrap">
+              {s.id === "card-4" ? (
+                <>
+                  <div className="stat__media-img-container stat__media-img-container--web">
+                    <Image
+                      src="/images/svc_3d_web.png"
+                      alt="3D Web asset"
+                      width={180}
+                      height={180}
+                      className="stat__media-img stat__media-img--web"
+                    />
+                  </div>
+                  <div className="stat__media-img-container stat__media-img-container--gbp">
+                    <Image
+                      src="/images/svc_3d_gbp.png"
+                      alt="3D GBP asset"
+                      width={220}
+                      height={220}
+                      className="stat__media-img stat__media-img--gbp"
+                    />
+                  </div>
+                </>
+              ) : (
+                s.src && (
+                  <Image
+                    src={s.src}
+                    alt={s.alt}
+                    width={700}
+                    height={700}
+                    className="stat__media-img"
+                  />
+                )
+              )}
+            </div>
+
+            {/* Content Body */}
+            <div className="stat__content">
+              {s.title && <div className="stat__title">{s.title}</div>}
+
+              {s.tags && (
+                <div className="stat__tags-marquee">
+                  <div className="stat__tags-group">
+                    {s.tags.map((t, idx) => (
+                      <span key={idx} className="stat__tag-pill">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="stat__tags-group" aria-hidden="true">
+                    {s.tags.map((t, idx) => (
+                      <span key={`dup-${idx}`} className="stat__tag-pill">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="stat__text">
+                {s.value && (
+                  <div className="stat__num">
+                    <CounterNumber value={s.value} />
+                  </div>
+                )}
+                {s.label && <p className="stat__label">{s.label}</p>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
