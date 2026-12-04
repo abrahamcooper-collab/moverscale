@@ -8,9 +8,12 @@ import { BUSINESS, formatAddress, mailtoHref, telHref } from "@/content/business
 
 const NAV: { label: string; href: string; badge?: string }[] = [
   { label: "Home", href: "/" },
-  { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Contact", href: "/contact" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "About us", href: "/about" },
+  { label: "Free Audit", href: "/free-audit" },
+  { label: "Book a Call", href: "/contact" },
 ];
 
 const ECOSYSTEM = BUSINESS.socials;
@@ -231,13 +234,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* bottom utility bar */}
-        <div
-          data-index="3"
-          className={`footer__utility reveal-up ${isVisible(3) ? "is-visible" : ""}`.trim()}
-          style={{ ["--reveal-delay" as string]: "0.72s" }}
-        >
-          <p className="footer__credit">© {new Date().getFullYear()} <BusinessName />. All rights reserved.</p>
+        {/* bottom utility bar: always shown. It sits at the very end of the page, so it can
+            never scroll far enough into view to trigger the reveal-up animation. */}
+        <div className="footer__utility">
+          <p className="footer__credit">
+            © {new Date().getFullYear()} <BusinessName />. All rights reserved. An independent marketing
+            agency, not affiliated with Google.
+          </p>
           <p className="footer__credit">
             Powered by{" "}
             <a href={BUSINESS.poweredBy.href} target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "underline" }}>

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import ScrollRevealText from "./ScrollRevealText";
 import MoverTruck from "./MoverTruck";
-import { telHref } from "@/content/business";
+import Link from "next/link";
 
 // clamp a value to ±max while keeping its sign
 const clampMag = (v: number, max: number) =>
@@ -113,11 +113,11 @@ export default function CtaBlock() {
       <div className="cta__inner">
         <div className="cta__content">
           <h2 className="cta__title">
-            <ScrollRevealText text="Let's book more moves." />
+            <ScrollRevealText text="Ready to book more moves?" />
           </h2>
-          <a ref={btnRef} href={telHref} className="cta__btn">
+          <Link ref={btnRef} href="/free-audit" className="cta__btn">
             <span className="cta__btn-label">
-              Get More Calls
+              Schedule Your Free Audit
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M7 17 17 7M9 7h8v8"
@@ -128,7 +128,7 @@ export default function CtaBlock() {
                 />
               </svg>
             </span>
-          </a>
+          </Link>
         </div>
 
         <div className="cta__art" aria-hidden="true">

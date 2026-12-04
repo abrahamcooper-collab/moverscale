@@ -92,9 +92,39 @@ What's included (owner's list, verbatim):
 - Media: keep everything that's in the template (screenshots, videos, case studies). Ask for the rest later.
 - Contact form: send through **FormSubmit** to support@businessupscalersllc.com.
 
+## Website plan (owner, 2026-12-04)
+Source: the owner's ChatGPT planning chat (shared link given in session on 2026-12-04). Owner: "follow that"
+website structure; "the quotation form is very important".
+- Homepage order: hero → client names ("Real businesses. Real results.") → results → video testimonials →
+  problems we solve → services → website previews → how it works (Audit / Launch / Scale) → ROI calculator →
+  FAQs → book a call.
+- Hero copy: "More Calls. More Moves. More Revenue." / "Marketing exclusively for moving companies." /
+  "Helping moving companies generate direct enquiries through Google advertising and high-converting websites."
+  CTA "Get Your Free Growth Audit". Pre-footer CTA: "Ready to book more moves?" / "Schedule Your Free Audit".
+- Pages added: Free Growth Audit (`/free-audit`), Case Studies (`/case-studies`), Website Portfolio (`/portfolio`).
+  `/contact` is now "Book a Strategy Call".
+- Quotation form = the chat's **Moving Company ROI Calculator** (owner: "the one form that is in the gpt chat").
+  Inputs: monthly ad budget, cost per lead, average job value, monthly management fee, lead-to-booking
+  conversion, job contribution margin. Outputs: leads, booked moves, revenue, contribution after marketing
+  (+ cost per booked move). Defaults reproduce the chat's example ($1,500 / $40 / $800 / $350 / 25% / 40%).
+  Followed by a free-audit request (name, company, phone, email, service area, website, interest) sent with
+  the numbers through FormSubmit.
+- Pricing (owner: "whatever gpt chat shows"): Campaign Launch $299–$599 one-time; Campaign Management
+  $299–$599/mo; Website Development $799–$1,999 one-time. Google ad spend separate; client pays Google directly
+  and owns its Google accounts.
+- Disclosure (chat, "Compliance"): independent marketing agency, not affiliated with Google (footer + FAQ).
+- Design: same Upscalers template; add only small, minimal moving-related elements (thin-line icons).
+- Not built (chat's internal sales tools, not public site pages): personalized proposal pages,
+  visibility snapshot, video proposals, internal sales portal, onboarding form.
+
 ## Open questions
 - Media still needed: Great Movers testimonial video, LSA campaign screenshots and verified results,
   screenshots of the Prince Asong Moving and Great Movers websites, Prince Asong Moving website URL.
 - Production domain (needed for absolute URLs in schema/metadata). `moverscale.com` is an unconfirmed placeholder.
 - Copyright holder line (template: "Business Upscalers LLC").
 - Body copy for "How These Two Services Work Together" (will be drafted from the service lists for review).
+- Client logo files for the "Real businesses. Real results." strip (names only for now).
+- Mover case studies with verified numbers (leads, cost per lead, ad spend, booked moves) — the chat's
+  86-lead example is hypothetical and is NOT on the site.
+- FAQ answers were drafted from the chat's objection directions — owner to review. The chat's claim that Google
+  is moving LSA into Performance Max for movers is not stated on the site; confirm before marketing it.

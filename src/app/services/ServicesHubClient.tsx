@@ -3,6 +3,8 @@
 import Link from "next/link";
 import PageHero from "../components/PageHero";
 import CtaBlock from "../components/CtaBlock";
+import Pricing from "../components/Pricing";
+import { PACKAGES } from "@/content/pricing";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { SERVICES, serviceHref } from "@/content/services";
 
@@ -25,7 +27,7 @@ const CATEGORIES: HubCard[] = [
   {
     // Owner section: "How These Two Services Work Together".
     title: "Better Together",
-    href: "/contact",
+    href: "/free-audit",
     theme: "light",
     description:
       "Local Services Ads put your phone number at the top of Google; your website wins the customers who want to look closer. Run both and every search becomes a chance to book a move.",
@@ -80,6 +82,8 @@ export default function ServicesHub() {
           ))}
         </div>
       </section>
+
+      <Pricing packages={PACKAGES} />
 
       <CtaBlock />
     </>

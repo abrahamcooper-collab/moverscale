@@ -6,6 +6,7 @@ import ScrollRevealText from "../components/ScrollRevealText";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { BUSINESS, formatAddress } from "@/content/business";
 import { SERVICES } from "@/content/services";
+import { sendToInbox } from "@/lib/formsubmit";
 
 // Cards copy their value on click (template behaviour), so they carry no links.
 const CONTACT_INFO = [
@@ -18,30 +19,7 @@ const CONTACT_INFO = [
 const SERVICE_OPTIONS = [...SERVICES.map((service) => service.name), "Both (LSA + Website)"];
 const EMPTY_FORM = { name: "", email: "", phone: "", service: SERVICE_OPTIONS[0], message: "" };
 
-// FormSubmit relays the JSON to the inbox. The first-ever submission triggers a
-// one-time activation email to that inbox; until it is confirmed, nothing is delivered.
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${BUSINESS.email}`;
-const SUBMIT_TIMEOUT_MS = 15_000;
-
 type SubmitStatus = "idle" | "sending" | "error";
-
-async function sendContactRequest(form: typeof EMPTY_FORM, honeypot: string): Promise<void> {
-  const response = await fetch(FORM_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      ...form,
-      _subject: `New ${BUSINESS.name} website request — ${form.name}`,
-      _template: "table",
-      _honey: honeypot,
-    }),
-    signal: AbortSignal.timeout(SUBMIT_TIMEOUT_MS),
-  });
-  const result: { success?: string | boolean; message?: string } = await response.json().catch(() => ({}));
-  if (!response.ok || String(result.success) !== "true") {
-    throw new Error(`Contact form not delivered (HTTP ${response.status}): ${result.message ?? "no message"}`);
-  }
-}
 
 export default function ContactClient() {
   const { containerRef, isVisible } = useScrollReveal();
@@ -57,7 +35,7 @@ export default function ContactClient() {
     if (status === "sending") return;
     setStatus("sending");
     try {
-      await sendContactRequest(formData, honeypot);
+      await sendToInbox(`New ${BUSINESS.name} strategy call request — ${formData.name}`, formData, honeypot);
       setStatus("idle");
       setSubmitted(true);
     } catch (error) {
@@ -81,13 +59,13 @@ export default function ContactClient() {
           <nav className="contact-hero__breadcrumbs">
             <Link href="/">Home</Link>
             <span className="contact-hero__breadcrumbs-sep">/</span>
-            <span>Contact</span>
+            <span>Book a Strategy Call</span>
           </nav>
           <h1 className="contact-hero__title">
-            <ScrollRevealText text="Let's get you moving." />
+            <ScrollRevealText text="Book a strategy call." />
           </h1>
           <p className="contact-hero__subtitle">
-            Ask for a free Google Local Services Ads audit, or tell us about the website your moving company needs.
+            Tell us about your moving company and we&apos;ll call you to talk through Google pay-per-lead advertising, your website, and what it would take to keep your trucks busy.
           </p>
         </div>
       </section>
@@ -105,7 +83,7 @@ export default function ContactClient() {
                   <span>✓</span>
                 </div>
                 <h2>Request Received</h2>
-                <p>We have your request. Our team will review your moving company&apos;s Google presence and follow up within 24 hours.</p>
+                <p>We have your request. Our team will review your moving company&apos;s Google presence and call you to book your strategy call.</p>
                 <button 
                   type="button" 
                   onClick={() => {
@@ -209,7 +187,7 @@ export default function ContactClient() {
                 )}
 
                 <button type="submit" className="contact-form__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
-                  <span>{status === "sending" ? "Sending..." : "Send Audit Request"}</span>
+                  <span>{status === "sending" ? "Sending..." : "Request My Strategy Call"}</span>
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
                       d="M7 17 17 7M9 7h8v8"

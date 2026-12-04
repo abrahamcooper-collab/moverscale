@@ -22,8 +22,11 @@ const MENU: MenuItem[] = [
       ...SERVICES.map((service) => ({ label: service.menuLabel, href: serviceHref(service) })),
     ],
   },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Website Portfolio", href: "/portfolio" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Free Growth Audit", href: "/free-audit" },
+  { label: "Book a Call", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
 ];
@@ -130,8 +133,8 @@ export default function Header({ dark, setDark }: HeaderProps) {
             </svg>
           </button>
 
-          <Link className="header__pill" href="/contact">
-            <span className="header__pill-text">Say Hello</span>
+          <Link className="header__pill" href="/free-audit">
+            <span className="header__pill-text">Free Audit</span>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M7 17 17 7M9 7h8v8"

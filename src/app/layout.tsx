@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./main.css";
+import "./sections.css";
 import LayoutWrapper from "./components/LayoutWrapper";
 import JsonLd from "./components/JsonLd";
 import { BUSINESS } from "@/content/business";

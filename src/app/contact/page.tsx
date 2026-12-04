@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact Moverscale — Free Google LSA Audit for Movers",
+  title: "Book a Strategy Call — Moverscale",
   description:
-    "Contact Moverscale for a free Google Local Services Ads audit or a new moving company website. Call (929) 224-2482 or send us your details.",
+    "Book a strategy call with Moverscale about Google pay-per-lead advertising and websites for moving companies. Call (929) 224-2482 or send us your details.",
 };
 
 export default function ContactPage() {

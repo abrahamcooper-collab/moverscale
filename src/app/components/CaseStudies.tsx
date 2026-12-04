@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import PixelEye from "./PixelEye";
+import Link from "next/link";
 import ScrollRevealText from "./ScrollRevealText";
+import { WEBSITES } from "@/content/portfolio";
 
-/* Results / case studies. TODO(owner): add Prince Asong Moving and Great Movers website screenshots.
-   Add `src` (file in /public) to swap a gradient for a real screenshot. */
+/* Website previews on the homepage. Data lives in src/content/portfolio.ts;
+   the marquee shows the projects that have a screenshot. */
 type CaseStudy = {
   theme: "dark" | "light";
   name: string;
@@ -18,64 +20,16 @@ type CaseStudy = {
   href?: string;
 };
 
-const CASES: CaseStudy[] = [
-  {
-    theme: "dark",
-    name: "Life Restoration Inc.",
-    meta: "Roofing & Siding — Roosevelt, NY",
-    results: [
-      "Increased local visibility",
-      "More inbound calls",
-      "Stronger Google Maps presence",
-    ],
-    src: "/websites/life_restoration.PNG",
-    from: "#1c1c22",
-    to: "#3a3a44",
-    href: "https://liferestorationinc.com/"
-  },
-  {
-    theme: "light",
-    name: "Louisville Auto Glass and Tint",
-    meta: "Auto Glass Replacement - Louisville, KY",
-    results: [
-      "Higher local rankings",
-      "More leads from Google",
-      "Improved GBP visibility",
-    ],
-    src: "/websites/louisville.PNG",
-    from: "#dfe7ee",
-    to: "#f3f6f9",
-    href: "https://louisvilleautoglassandtint.com"
-  },
-  {
-    theme: "dark",
-    name: "Express Towing",
-    meta: "Towing Company — California",
-    results: [
-      "Increased search visibility",
-      "More local calls",
-      "Better trust signals",
-    ],
-    src: "/websites/express_towing.PNG",
-    from: "#15151a",
-    to: "#33333d",
-    href: "https://expresstowingcalifornia.com"
-  },
-  {
-    theme: "light",
-    name: "Tree Maniac Tree Service Inc.",
-    meta: "Tree Service - Fresno, CA",
-    results: [
-      "More inbound leads",
-      "Better Google Maps reach",
-      "Increased lead consistency",
-    ],
-    src: "/websites/treemaniac.PNG",
-    from: "#e7ddf6",
-    to: "#f4eefb",
-    href: "https://treemaniac.com"
-  },
-];
+const CASES: CaseStudy[] = WEBSITES.filter((site) => site.image).map((site, i) => ({
+  theme: i % 2 === 0 ? "dark" : "light",
+  name: site.name,
+  meta: site.meta,
+  results: site.highlights,
+  src: site.image,
+  from: "#1c1c22",
+  to: "#3a3a44",
+  href: site.href,
+}));
 
 function Check() {
   return (
@@ -104,6 +58,14 @@ export default function CaseStudies() {
           <p className="cases__sub">
             Conversion-focused websites built for moving companies.
           </p>
+          <div className="cases__links">
+            <Link href="/portfolio" className="cases__link">
+              Website portfolio
+            </Link>
+            <Link href="/case-studies" className="cases__link">
+              Case studies
+            </Link>
+          </div>
         </div>
       </div>
 

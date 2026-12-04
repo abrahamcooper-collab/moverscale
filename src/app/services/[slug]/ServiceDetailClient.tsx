@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import CtaBlock from "../../components/CtaBlock";
+import Pricing from "../../components/Pricing";
+import { packagesForService } from "@/content/pricing";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { getService, serviceHref } from "@/content/services";
 
@@ -90,6 +92,8 @@ export default function ServiceDetailClient({ slug }: { slug: string }) {
           </div>
         ))}
       </section>
+
+      <Pricing packages={packagesForService(service.slug)} title={`${service.menuLabel} pricing.`} />
 
       <CtaBlock />
     </>

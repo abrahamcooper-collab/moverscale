@@ -4,6 +4,7 @@
  */
 import { BUSINESS } from "@/content/business";
 import { SERVICES, serviceHref, type Service } from "@/content/services";
+import type { Faq } from "@/content/faqs";
 
 const BUSINESS_ID = `${BUSINESS.siteUrl}/#business`;
 const absolute = (path: string) => new URL(path, BUSINESS.siteUrl).toString();
@@ -47,6 +48,31 @@ export function businessSchema() {
         itemOffered: { "@type": "Service", name: service.name, url: absolute(serviceHref(service)) },
       })),
     },
+  };
+}
+
+/** FAQPage for a page whose FAQs are visible on it. */
+export function faqSchema(faqs: readonly Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+/** BreadcrumbList for a top-level page (Home → page). */
+export function pageBreadcrumbSchema(name: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absolute("/") },
+      { "@type": "ListItem", position: 2, name, item: absolute(path) },
+    ],
   };
 }
 

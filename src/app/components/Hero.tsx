@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import MoverTruck from "./MoverTruck";
-import { telHref } from "@/content/business";
+import Link from "next/link";
 
 /* ---- editable copy ----------------------------------------- */
 const MARQUEE_PHRASES = [
@@ -161,25 +161,49 @@ export default function Hero({ dark }: { dark: boolean }) {
     window.addEventListener('resize', onResize, { passive: true });
     updateCachedValues();
 
-    /* ---- marquee scroll-speed boost ---- */
-    const MARQUEE_NORMAL = 50;  // seconds (default)
-    const MARQUEE_FAST = 22;    // seconds (while scrolling)
+    /* ---- marquee: moved by this loop, not a CSS animation ----
+       It speeds up while the page scrolls. Swapping a running CSS animation's
+       duration re-maps its progress and makes the text jump, so instead the
+       speed eases between the two rates and the position only ever advances. */
+    const MARQUEE_NORMAL_S = 50; // seconds per loop
+    const MARQUEE_FAST_S = 22;   // seconds per loop while scrolling
+    const SPEED_EASE = 4;        // higher = quicker change of speed
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let loopWidth = 0;           // width of one marquee half, in px
+    let marqueeX = 0;
+    let marqueeSpeed = 0;        // px per second
+    let lastFrame = 0;
+    let isScrolling = false;
     let scrollIdleTimer: ReturnType<typeof setTimeout> | null = null;
-    let currentMarqueeDuration = MARQUEE_NORMAL;
 
-    const setMarqueeDuration = (dur: number) => {
-      if (!marqueeInner || dur === currentMarqueeDuration) return;
-      currentMarqueeDuration = dur;
-      marqueeInner.style.setProperty('--marquee-duration', `${dur}s`);
+    const measureMarquee = () => {
+      if (!marqueeInner) return;
+      loopWidth = marqueeInner.scrollWidth / 2;
+      if (loopWidth > 0) {
+        marqueeX %= loopWidth;
+        if (marqueeSpeed === 0) marqueeSpeed = loopWidth / MARQUEE_NORMAL_S;
+      }
+    };
+    measureMarquee();
+    // the text width changes once the web font loads
+    document.fonts?.ready.then(measureMarquee).catch(() => {});
+    window.addEventListener('resize', measureMarquee, { passive: true });
+
+    const stepMarquee = (now: number) => {
+      const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 0;
+      lastFrame = now;
+      if (!marqueeInner || reduceMotion || loopWidth <= 0) return;
+      const targetSpeed = loopWidth / (isScrolling ? MARQUEE_FAST_S : MARQUEE_NORMAL_S);
+      marqueeSpeed += (targetSpeed - marqueeSpeed) * Math.min(1, dt * SPEED_EASE);
+      marqueeX = (marqueeX + marqueeSpeed * dt) % loopWidth;
+      marqueeInner.style.transform = `translate3d(${(-marqueeX).toFixed(2)}px, 0, 0)`;
     };
 
     const onScroll = () => {
-      if (currentMarqueeDuration !== MARQUEE_FAST) {
-        setMarqueeDuration(MARQUEE_FAST);
-      }
+      isScrolling = true;
       if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
       scrollIdleTimer = setTimeout(() => {
-        setMarqueeDuration(MARQUEE_NORMAL);
+        isScrolling = false;
       }, 150);
     };
 
@@ -195,7 +219,9 @@ export default function Hero({ dark }: { dark: boolean }) {
       target.y = 0;
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
+      stepMarquee(now);
+
       // --- scroll progress 0..1 over the wrapper's scroll length ---
       const rawP = clamp(window.scrollY / cachedWrapDist, 0, 1);
       smoothP += (rawP - smoothP) * 0.2;
@@ -231,6 +257,7 @@ export default function Hero({ dark }: { dark: boolean }) {
     const start = () => {
       if (running) return;
       running = true;
+      lastFrame = 0; // don't count the time spent off-screen as one big step
       raf = requestAnimationFrame(tick);
     };
     const stop = () => {
@@ -256,6 +283,7 @@ export default function Hero({ dark }: { dark: boolean }) {
       stage.removeEventListener("pointerleave", onLeave);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', measureMarquee);
       if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
     };
   }, []);
@@ -330,21 +358,21 @@ export default function Hero({ dark }: { dark: boolean }) {
         {/* ---- top-left intro ---- */}
         <div className="hero__intro">
           <h1>
-            Book More Moves on Google.
+            More Calls. More Moves. More Revenue.
             <br />
-            <span className="muted">LSA &amp; Websites for Movers.</span>
+            <span className="muted">Marketing exclusively for moving companies.</span>
           </h1>
         </div>
 
         {/* ---- bottom-center: supporting line + CTAs ---- */}
         <div className="hero__bottom">
           <p className="hero__support">
-            We help moving companies get more booked jobs with Google Local
-            Services Ads and websites built to convert.
+            Helping moving companies generate direct enquiries through Google
+            advertising and high-converting websites.
           </p>
           <div className="hero__cta">
-            <a href={telHref} className="hero__btn hero__btn--primary">
-              Get More Calls
+            <Link href="/free-audit" className="hero__btn hero__btn--primary">
+              Get Your Free Growth Audit
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M7 17 17 7M9 7h8v8"
@@ -354,7 +382,7 @@ export default function Hero({ dark }: { dark: boolean }) {
                   strokeLinejoin="round"
                 />
               </svg>
-            </a>
+            </Link>
             <button
               type="button"
               className="hero__btn hero__btn--ghost"
