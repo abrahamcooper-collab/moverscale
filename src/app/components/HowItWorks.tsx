@@ -35,7 +35,7 @@ export default function HowItWorks() {
   return (
     <section className="ms-section process" aria-label="How it works" ref={containerRef}>
       <div className="ms-section__inner">
-        <SectionHead eyebrow="How it works" title="How we grow your business." />
+        <SectionHead eyebrow="How it works" title="How We Grow Your Business." />
 
         {/* the route: a small truck drives along the dashed line once the steps reveal */}
         <div

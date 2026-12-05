@@ -3,11 +3,10 @@
 import Image from "next/image";
 import PageHero from "../components/PageHero";
 import SectionHead from "../components/SectionHead";
-import MoveIcon from "../components/MoveIcons";
 import VideoTestimonial from "../components/VideoTestimonial";
 import CtaBlock from "../components/CtaBlock";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { CAMPAIGN_RESULTS, MOVER_STORIES } from "@/content/portfolio";
+import { MOVER_STORIES } from "@/content/portfolio";
 
 const ArrowIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -17,13 +16,12 @@ const ArrowIcon = () => (
 
 export default function CaseStudiesClient() {
   const { containerRef: storiesRef, isVisible: isStoryVisible } = useScrollReveal();
-  const { containerRef: resultsRef, isVisible: isResultVisible } = useScrollReveal();
 
   return (
     <>
       <PageHero
         title="Case Studies"
-        subtitle="Real businesses. Real results. Verified client campaigns, websites and owners in their own words."
+        subtitle="Real Businesses. Real Results. Moving companies we work with, and their owners in their own words."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Case Studies", href: "/case-studies" },
@@ -77,51 +75,6 @@ export default function CaseStudiesClient() {
 
       {/* ---- owners in their own words ---- */}
       <VideoTestimonial />
-
-      {/* ---- verified campaign screenshots ---- */}
-      <section className="ms-section" aria-label="Verified campaign results" ref={resultsRef}>
-        <div className="ms-section__inner">
-          <SectionHead
-            eyebrow="Verified results"
-            title="Rankings that turn into calls."
-            sub="Real client campaigns: where they rank on Google, and the calls that came from it."
-          />
-
-          <div className="results__list">
-            {CAMPAIGN_RESULTS.map((result, i) => (
-              <article
-                key={result.company}
-                data-index={i}
-                className={`results__row reveal-up ${isResultVisible(i) ? "is-visible" : ""}`.trim()}
-              >
-                <header className="results__head">
-                  <MoveIcon name="route" className="results__icon" />
-                  <div>
-                    <h3>{result.company}</h3>
-                    <p>{result.meta}</p>
-                  </div>
-                </header>
-                <div className="results__shots">
-                  <figure>
-                    <figcaption>Google ranking</figcaption>
-                    {result.ranking.href ? (
-                      <a href={result.ranking.href} target="_blank" rel="noopener noreferrer" aria-label={`See ${result.company} on Google`}>
-                        <Image src={result.ranking.src} alt={`${result.company} Google ranking`} width={1000} height={750} sizes="(max-width: 900px) 92vw, 45vw" />
-                      </a>
-                    ) : (
-                      <Image src={result.ranking.src} alt={`${result.company} Google ranking`} width={1000} height={750} sizes="(max-width: 900px) 92vw, 45vw" />
-                    )}
-                  </figure>
-                  <figure>
-                    <figcaption>Calls</figcaption>
-                    <Image src={result.calls.src} alt={`${result.company} calls report`} width={1000} height={750} sizes="(max-width: 900px) 92vw, 45vw" />
-                  </figure>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <CtaBlock />
     </>

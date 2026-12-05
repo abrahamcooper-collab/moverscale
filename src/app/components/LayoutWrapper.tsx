@@ -9,7 +9,8 @@ export default function LayoutWrapper({
 }: {
   children: React.ReactNode;
 }) {
-  const [dark, setDark] = useState(false);
+  /* Dark navy is the brand default (the theme from the owner's website plan); the toggle offers light. */
+  const [dark, setDark] = useState(true);
 
   /* Sync the data-theme attribute on <html> whenever dark changes */
   useEffect(() => {

@@ -22,7 +22,7 @@ export const BUSINESS = {
   /** Lower-case wordmark used by the header logo and giant footer text (template style). */
   wordmark: "moverscale",
   description:
-    "Moverscale helps moving companies book more jobs with Google Local Services Ads management and high-converting moving company websites.",
+    "Moverscale helps moving companies generate more direct customer enquiries and booked moves with Google Local Services Ads management and high-converting websites.",
   siteUrl: SITE_URL,
   phone: {
     display: "(929) 224-2482",

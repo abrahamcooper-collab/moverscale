@@ -37,7 +37,7 @@ export default function ProblemsSection() {
         <SectionHead
           eyebrow="Problems we solve"
           title="Sound familiar?"
-          sub="A generic agency talks about leads. We talk about booked moves, busy trucks and what it costs you to win a customer."
+          sub="A generic marketing agency talks about leads. A moving industry specialist talks about booked moves, busy trucks and acquisition costs."
         />
 
         <div className="problems__grid">

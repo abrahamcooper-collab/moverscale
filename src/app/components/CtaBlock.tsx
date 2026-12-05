@@ -113,7 +113,7 @@ export default function CtaBlock() {
       <div className="cta__inner">
         <div className="cta__content">
           <h2 className="cta__title">
-            <ScrollRevealText text="Ready to book more moves?" />
+            <ScrollRevealText text="Ready to Book More Moves?" />
           </h2>
           <Link ref={btnRef} href="/free-audit" className="cta__btn">
             <span className="cta__btn-label">

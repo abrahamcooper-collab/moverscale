@@ -4,7 +4,9 @@
 - Template site: local project `/Upscalers/upscalers` (Next.js 16 + React 19 + Tailwind 4 + Lenis), copied
   as-is into this folder on 2026-12-03, including its uncommitted edits to `VideoTestimonial.tsx` and `main.css`.
 - Template pages to replicate: Home, Services hub, service detail pages, About, Contact, Privacy, Terms.
-- Colors: **same as template (exact)**. Accent #7c5cff, cream #f4f1ec, black #0c0c0d / #0a0a0c.
+- Colors: **the website plan's artifact theme** (owner, 2026-12-05, replacing "same as template"):
+  navy #111820 (default, dark), lime #c7f45b accent with navy text, light text #ededed,
+  money green #04b84c. Light toggle: cool off-white #f4f6f8, ink #111820, accent text #4d7c0f.
 
 ## Business
 - Display name: **Moverscale** (one word everywhere; the owner's notes also wrote "Mover Scale". Owner chose one word.)
@@ -116,15 +118,26 @@ website structure; "the quotation form is very important".
 - Design: same Upscalers template; add only small, minimal moving-related elements (thin-line icons).
 - Not built (chat's internal sales tools, not public site pages): personalized proposal pages,
   visibility snapshot, video proposals, internal sales portal, onboarding form.
+- Client work shown (owner, 2026-12-05): **only Prince Asong Moving and Great Movers LLC** in every
+  website and stats image (hero cards, services cards, homepage website previews, portfolio, case
+  studies). Other clients' website and ranking/calls screenshots were removed.
+  - Prince Asong Moving website: https://www.princeasongmovingllc.com/ (the Upscalers build; screenshot
+    `public/websites/prince-asong-moving.jpg`). Stats: `public/images/services/LA2.png` (Google profile,
+    4.6★ / 113 reviews) and its crop `prince-asong-reviews.png`.
+  - Great Movers LLC website: https://greatmoverllc.com/ (`public/websites/great-movers.jpg`) and its
+    instant quote form (`public/websites/great-movers-quote-form.png`). Screenshots taken 2026-12-05.
+  - Testimonial videos: Prince Asong, A & B Locksmith (Brent). The Folks Lock & Key video was removed
+    (owner, 2026-12-05: "that video does not belong here").
 
 ## Open questions
-- Media still needed: Great Movers testimonial video, LSA campaign screenshots and verified results,
-  screenshots of the Prince Asong Moving and Great Movers websites, Prince Asong Moving website URL.
+- Media still needed: Great Movers testimonial video, LSA campaign screenshots and verified results
+  for Prince Asong Moving or Great Movers.
 - Production domain (needed for absolute URLs in schema/metadata). `moverscale.com` is an unconfirmed placeholder.
 - Copyright holder line (template: "Business Upscalers LLC").
 - Body copy for "How These Two Services Work Together" (will be drafted from the service lists for review).
 - Client logo files for the "Real businesses. Real results." strip (names only for now).
 - Mover case studies with verified numbers (leads, cost per lead, ad spend, booked moves) — the chat's
   86-lead example is hypothetical and is NOT on the site.
-- FAQ answers were drafted from the chat's objection directions — owner to review. The chat's claim that Google
+- FAQs are LSA-focused (owner, 2026-12-05: "give LSA related answers"), drafted from the chat and the
+  service list — owner to review. The chat's claim that Google
   is moving LSA into Performance Max for movers is not stated on the site; confirm before marketing it.

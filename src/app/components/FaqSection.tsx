@@ -14,8 +14,8 @@ export default function FaqSection({ faqs }: { faqs: readonly Faq[] }) {
       <div className="ms-section__inner faq__inner">
         <SectionHead
           eyebrow="FAQs"
-          title="Questions movers ask us."
-          sub="Straight answers before you book a call."
+          title="Google Local Services Ads, Answered."
+          sub="What movers ask us about LSA, with straight answers before you book a call."
         />
 
         <div className="faq__list">

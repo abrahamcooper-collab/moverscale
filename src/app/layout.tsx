@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7c5cff",
+  themeColor: "#111820",
 };
 
 export default function RootLayout({
@@ -27,13 +27,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#7c5cff" />
-        <meta name="msapplication-navbutton-color" content="#7c5cff" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="#7c5cff" />
+        <meta name="theme-color" content="#111820" />
+        <meta name="msapplication-navbutton-color" content="#111820" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="#111820" />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <JsonLd data={businessSchema()} />

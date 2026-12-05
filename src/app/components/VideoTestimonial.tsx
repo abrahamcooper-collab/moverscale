@@ -111,10 +111,10 @@ export default function VideoTestimonial() {
     <section className="video-testimonial" ref={containerRef} aria-label="Client testimonials">
       <div className="video-testimonial__head">
         <h2 className="cases__heading">
-          <ScrollRevealText text="Don't Just Take Our Word for It." />
+          <ScrollRevealText text="Hear From Moving Company Owners." />
         </h2>
         <p className="cases__sub">
-          Hear directly from a moving company owner about their experience working with <BusinessName />.
+          Don&apos;t just take our word for it. Hear directly from a moving company owner about their experience working with <BusinessName />.
         </p>
       </div>
       <div data-index="0" className={`video-testimonial__panel reveal-up ${isVisible(0) ? "is-visible" : ""}`}>

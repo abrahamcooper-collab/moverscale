@@ -30,13 +30,12 @@ const SERVICES: Service[] = [
     desc: "We set up, verify and manage your Google LSA account so your moving company shows at the very top of Google when local customers search for movers.",
     cards: [
       {
-        src: "/images/services/IMG_3716.PNG",
-        from: "#1c1c22",
-        to: "#3a3a44",
-        tags: ["LSA", "Setup"],
-        href: "https://www.google.com/search?q=Locksmith+in+Twin+Falls%2C+ID&oq=Locksmith+in+Twin+Falls%2C+ID&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCDEwNDdqMGo5qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8"
+        src: "/images/services/LA2.png",
+        from: "#1b2632",
+        to: "#34424f",
+        tags: ["Google Profile", "Verified"],
+        href: "https://www.google.com/search?q=Prince+Asong+Moving",
       },
-      { src: "/images/services/IMG_3714.PNG", from: "#2a2a30", to: "#5a5a66", tags: ["Verification", "Calls"] },
     ],
   },
   {
@@ -45,8 +44,13 @@ const SERVICES: Service[] = [
     theme: "purple",
     desc: "We monitor every lead, help you dispute the ones that don't qualify, manage your budget and bids, and report on exactly what your ads delivered.",
     cards: [
-      { src: "/images/services/LA2.png", from: "#4a3aa0", to: "#7c5cff", tags: ["Reviews", "Leads"], href: "https://www.google.com/search?q=Prince+Asong+Moving&oq=Prince+Asong+Moving&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQRRg8MgYIAhBFGDwyBggDEEUYPNIBCDU4OTVqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8" },
-      { src: "/images/services/LA1.png", from: "#5b49c0", to: "#b6a2ff", tags: ["Disputes", "Reporting"], href: "https://www.google.com/search?q=first+strike+pest+elimination&oq=First+Strike+Pest+Elimination&gs_lcrp=EgZjaHJvbWUqBwgAEAAYgAQyBwgAEAAYgAQyBwgBEAAYgAQyBwgCEAAYgAQyCAgDEAAYFhgeMggIBBAAGBYYHjIICAUQABgWGB4yCAgGEAAYFhgeMg0IBxAAGIYDGIAEGIoFMg0ICBAAGIYDGIAEGIoFMgoICRAAGIAEGKIE0gEIODMzN2owajmoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8" },
+      {
+        src: "/images/services/prince-asong-reviews.png",
+        from: "#2a3744",
+        to: "#c7f45b",
+        tags: ["Reviews", "Leads"],
+        href: "https://www.google.com/search?q=Prince+Asong+Moving",
+      },
     ],
   },
   {
@@ -56,18 +60,18 @@ const SERVICES: Service[] = [
     desc: "Fast, modern websites built for movers, designed to turn visitors into quote requests while supporting your Google visibility and local trust.",
     cards: [
       {
-        src: "/websites/express_towing.PNG",
-        from: "#c9c4ba",
-        to: "#efece3",
-        tags: ["Design", "Conversions"],
-        href: "https://expresstowingcalifornia.com/"
+        src: "/websites/prince-asong-moving.jpg",
+        from: "#c5cdd5",
+        to: "#e9edf1",
+        tags: ["Design", "Estimates"],
+        href: "https://www.princeasongmovingllc.com/",
       },
       {
-        src: "/websites/life_restoration.PNG",
+        src: "/websites/great-movers.jpg",
         from: "#cfd6dd",
         to: "#eef2f6",
-        tags: ["Speed", "Leads"],
-        href: "https://liferestorationinc.com/"
+        tags: ["Speed", "Bookings"],
+        href: "https://greatmoverllc.com/",
       },
     ],
   },

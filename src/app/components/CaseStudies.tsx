@@ -7,8 +7,7 @@ import Link from "next/link";
 import ScrollRevealText from "./ScrollRevealText";
 import { WEBSITES } from "@/content/portfolio";
 
-/* Website previews on the homepage. Data lives in src/content/portfolio.ts;
-   the marquee shows the projects that have a screenshot. */
+/* Website previews on the homepage. Data lives in src/content/portfolio.ts. */
 type CaseStudy = {
   theme: "dark" | "light";
   name: string;
@@ -20,16 +19,24 @@ type CaseStudy = {
   href?: string;
 };
 
-const CASES: CaseStudy[] = WEBSITES.filter((site) => site.image).map((site, i) => ({
+const CASES: CaseStudy[] = WEBSITES.map((site, i) => ({
   theme: i % 2 === 0 ? "dark" : "light",
   name: site.name,
   meta: site.meta,
   results: site.highlights,
   src: site.image,
-  from: "#1c1c22",
-  to: "#3a3a44",
+  from: "#1b2632",
+  to: "#34424f",
   href: site.href,
 }));
+
+/* Each marquee group must be wider than the viewport or the loop shows a gap,
+   so with few projects the list is repeated until it has at least 4 cards. */
+const MIN_CARDS_PER_GROUP = 4;
+const MARQUEE_CASES: CaseStudy[] = Array.from(
+  { length: Math.ceil(MIN_CARDS_PER_GROUP / CASES.length) },
+  () => CASES,
+).flat();
 
 function Check() {
   return (
@@ -53,7 +60,7 @@ export default function CaseStudies() {
       <div className="cases__head">
         <div>
           <h2 className="cases__heading">
-            <ScrollRevealText text="Websites that Convert. Moves that Book." />
+            <ScrollRevealText text="Websites Built to Book More Moves." />
           </h2>
           <p className="cases__sub">
             Conversion-focused websites built for moving companies.
@@ -72,7 +79,7 @@ export default function CaseStudies() {
       <div className="cases__track">
         <div className="cases__marquee">
           <div className={`cases__marquee-group ${isPaused ? "is-paused" : ""}`}>
-            {CASES.map((c) => {
+            {MARQUEE_CASES.map((c, idx) => {
               const mediaContent = (
                 <>
                   {c.src ? (
@@ -101,7 +108,7 @@ export default function CaseStudies() {
               );
 
               return (
-                <article key={c.name} className="cs-card" data-theme={c.theme}>
+                <article key={`${c.name}-${idx}`} className="cs-card" data-theme={c.theme}>
                   <div 
                     className="cs-card__media"
                     onMouseEnter={() => setIsPaused(true)}
@@ -139,7 +146,7 @@ export default function CaseStudies() {
           </div>
           
           <div className={`cases__marquee-group ${isPaused ? "is-paused" : ""}`} aria-hidden="true">
-            {CASES.map((c) => {
+            {MARQUEE_CASES.map((c, idx) => {
               const mediaContent = (
                 <>
                   {c.src ? (
@@ -168,7 +175,7 @@ export default function CaseStudies() {
               );
 
               return (
-                <article key={`${c.name}-dup`} className="cs-card" data-theme={c.theme}>
+                <article key={`${c.name}-dup-${idx}`} className="cs-card" data-theme={c.theme}>
                   <div 
                     className="cs-card__media"
                     onMouseEnter={() => setIsPaused(true)}

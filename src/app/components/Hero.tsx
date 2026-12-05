@@ -3,13 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import MoverTruck from "./MoverTruck";
 import Link from "next/link";
+import { BUSINESS } from "@/content/business";
 
 /* ---- editable copy ----------------------------------------- */
-const MARQUEE_PHRASES = [
-  "more booked moves",
-  "google lsa for movers",
-  "websites that convert",
-];
+const MARQUEE_PHRASES = ["more calls", "more moves", "more revenue"];
 const MARQUEE_REPS = 3; // copies of the phrase set in one half
 
 /* ---- floating cards: scattered across a tall canvas --------
@@ -27,92 +24,63 @@ type Card = {
   src: string;
   alt: string;
   company: string;
-  label: "Google Ranking" | "Calls";
   from: string;
   to: string;
   href?: string;
 };
 
+// Owner (2026-12-05): only the two moving-company clients, Prince Asong Moving and Great Movers LLC.
 const CARDS: Card[] = [
-  // Pair 1: Express Towing (Google Ranking left, Calls right)
+  // Pair 1: Prince Asong Moving (website left, Google profile right)
   {
     left: "6%",
     topVh: 126,
     w: 520,
     h: 390,
-    src: "/images/image_Cards/EXPRESS_TOWING_RANKING.PNG",
-    alt: "Express Towing Google Ranking",
-    company: "Express Towing",
-    label: "Google Ranking",
-    from: "#1c1c22",
-    to: "#3a3a44",
-    href: "https://www.google.com/search?q=Towing+in+Pleasanton&oq=Towing+in+Pleasanton&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQABgeMgYIAhAAGB4yCAgDEAAYBRgeMggIBBAAGAgYHjIICAUQABgIGB4yBwgGEAAY7wXSAQkxMjc0M2owajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8"
+    src: "/websites/prince-asong-moving.jpg",
+    alt: "Prince Asong Moving website",
+    company: "Prince Asong Moving",
+    from: "#1b2632",
+    to: "#34424f",
+    href: "https://www.princeasongmovingllc.com/",
   },
   {
     left: "52%",
     topVh: 126,
     w: 520,
     h: 390,
-    src: "/images/image_Cards/EXPRESS_TOWING_CALLS.PNG",
-    alt: "Express Towing Calls",
-    company: "Express Towing",
-    label: "Calls",
-    from: "#1c1c22",
-    to: "#3a3a44",
+    src: "/images/services/LA2.png",
+    alt: "Prince Asong Moving Google Business Profile with 113 Google reviews",
+    company: "Prince Asong Moving",
+    from: "#1b2632",
+    to: "#34424f",
+    href: "https://www.google.com/search?q=Prince+Asong+Moving",
   },
 
-  // Pair 2: Life Restoration (Google Ranking left, Calls right)
+  // Pair 2: Great Movers LLC (website left, instant quote form right)
   {
     left: "6%",
-    topVh: 184,
+    topVh: 232,
     w: 520,
     h: 390,
-    src: "/images/image_Cards/LIFE_RESTORATION_RANKING.PNG",
-    alt: "Life Restoration Google Ranking",
-    company: "Life Restoration",
-    label: "Google Ranking",
-    from: "#161616",
-    to: "#3a3a3a",
-    href: "https://www.google.com/search?q=Siding+in+Roosevelt+NY&sca_esv=7333fc682edc1104&biw=1536&bih=746&sxsrf=APpeQnuRSCLkkUO8HPI3GlipAwZXjxxSRw%3A1785208634778&ei=Oh9oaquGL-j_7_UPps7FiQY&ved=0ahUKEwiri5q0tPSVAxXo_7sIHSZnMWEQ4dUDCBA&uact=5&oq=Siding+in+Roosevelt+NY&gs_lp=Egxnd3Mtd2l6LXNlcnAiFlNpZGluZyBpbiBSb29zZXZlbHQgTlkyBRAAGIAEMgsQABiABBiKBRiGAzIFEAAY7wUyBRAAGO8FMgUQABjvBUj1BlD8AViUBXABeACQAQCYAYYCoAH2A6oBAzItMrgBA8gBAPgBAZgCA6AClQTCAggQABiABBiwA8ICDhAAGIAEGIoFGIYDGLADwgIIEAAY7wUYsAPCAgsQABiABBiiBBiwA8ICCBAAGIAEGKIEmAMAiAYBkAYHkgcFMS4wLjKgB6kHsgcDMi0yuAeNBMIHBTItMS4yyAcVgAgB&sclient=gws-wiz-serp"
+    src: "/websites/great-movers.jpg",
+    alt: "Great Movers LLC website",
+    company: "Great Movers LLC",
+    from: "#1b2632",
+    to: "#34424f",
+    href: "https://greatmoverllc.com/",
   },
   {
     left: "52%",
-    topVh: 184,
+    topVh: 232,
     w: 520,
     h: 390,
-    src: "/images/image_Cards/LIFE_RESTORATION_CALLS.PNG",
-    alt: "Life Restoration Calls",
-    company: "Life Restoration",
-    label: "Calls",
-    from: "#161616",
-    to: "#3a3a3a",
-  },
-
-  // Pair 3: Zero Gravity (Google Ranking left, Calls right)
-  {
-    left: "6%",
-    topVh: 242,
-    w: 520,
-    h: 390,
-    src: "/images/image_Cards/ZERO_GRAVITY_RANKING.PNG",
-    alt: "Zero Gravity Google Ranking",
-    company: "Zero Gravity",
-    label: "Google Ranking",
-    from: "#241712",
-    to: "#e0853a",
-    href: "https://www.google.com/search?q=Car+Detailing+in+Sylvan+Lake+Michigan&sca_esv=7333fc682edc1104&biw=1536&bih=746&sxsrf=APpeQnsvtFHFq5hV-Nq8UJVS5fTaU6vlbA%3A1785208655444&ei=Tx9oaoLfGqSI9u8PyIXtKQ&ved=0ahUKEwjCwoe-tPSVAxUkhP0HHchCOwUQ4dUDCBA&uact=5&oq=Car+Detailing+in+Sylvan+Lake+Michigan&gs_lp=Egxnd3Mtd2l6LXNlcnAiJUNhciBEZXRhaWxpbmcgaW4gU3lsdmFuIExha2UgTWljaGlnYW4yBRAhGKABMgUQIRigAUiLlAFQ0QVYxJEBcAJ4AJABAJgB1QKgAdFNqgEGMi0zNy4xuAEDyAEA-AEBmAIooAL5UcICCBAAGIAEGLADwgIOEAAYgAQYigUYhgMYsAPCAggQABjvBRiwA8ICBBAjGCfCAgsQABiABBiKBRiRAsICDRAAGIAEGIoFGEMYsQPCAhEQLhiABBixAxiDARjHARjRA8ICCxAAGIAEGLEDGIMBwgIQEC4YgAQYigUYQxjHARjRA8ICBRAAGIAEwgIKECMY8AUYyQIYJ8ICChAjGMkCGPAFGCfCAhEQABiABBiKBRiRAhixAxiDAcICCxAAGIAEGIoFGJIDwgIOEAAYgAQYigUYkQIYyQPCAgoQLhiABBiKBRhDwgIKEAAYgAQYigUYQ8ICDRAAGIAEGIoFGEMYyQPCAggQABiABBixA8ICBRAuGIAEwgIIEAAYgAQYkgPCAgYQABgWGB7CAgUQABjvBcICCBAAGIkFGKIEwgIIEAAYgAQYogTCAgcQIRgKGKABmAMAiAYBkAYFkgcIMi4wLjM1LjOgB5TrAbIHBjItMzUuM7gH6lHCBwkwLjEuMTguMjHIB5EDgAgB&sclient=gws-wiz-serp"
-  },
-  {
-    left: "52%",
-    topVh: 242,
-    w: 520,
-    h: 390,
-    src: "/images/image_Cards/ZERO_GRAVITY_CALLS.PNG",
-    alt: "Zero Gravity Calls",
-    company: "Zero Gravity",
-    label: "Calls",
-    from: "#241712",
-    to: "#e0853a",
+    src: "/websites/great-movers-quote-form.png",
+    alt: "Great Movers LLC instant moving quote form",
+    company: "Great Movers LLC",
+    from: "#1b2632",
+    to: "#34424f",
+    href: "https://greatmoverllc.com/instant-quote-form/",
   },
 ];
 
@@ -317,7 +285,7 @@ export default function Hero({ dark }: { dark: boolean }) {
     return (
       <div
         key={i}
-        className={`card card--${c.label === "Google Ranking" ? "ranking" : "calls"}`}
+        className={`card card--${i % 2 === 0 ? "ranking" : "calls"}`}
         data-top-vh={String(c.topVh)}
         style={{
           ["--i" as string]: String(i),
@@ -357,10 +325,13 @@ export default function Hero({ dark }: { dark: boolean }) {
 
         {/* ---- top-left intro ---- */}
         <div className="hero__intro">
+          <p className="hero__eyebrow">Marketing exclusively for moving companies</p>
           <h1>
-            More Calls. More Moves. More Revenue.
+            More Calls.
             <br />
-            <span className="muted">Marketing exclusively for moving companies.</span>
+            More Moves.
+            <br />
+            More Revenue.
           </h1>
         </div>
 
@@ -400,6 +371,12 @@ export default function Hero({ dark }: { dark: boolean }) {
               View Results
             </button>
           </div>
+          <p className="hero__powered">
+            Powered by{" "}
+            <a href={BUSINESS.poweredBy.href} target="_blank" rel="noopener">
+              Upscalers USA
+            </a>
+          </p>
         </div>
 
         {/* ---- giant marquee (deepest) ---- */}

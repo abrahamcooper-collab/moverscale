@@ -201,10 +201,10 @@ export default function Footer() {
                     className="reveal-item"
                     style={{
                       ["--text-delay" as string]: `${0.28 + idx * 0.08}s`,
-                      ...(idx > 0 && { borderTop: "1px solid rgba(124, 92, 255, 0.12)", paddingTop: "12px" }),
+                      ...(idx > 0 && { borderTop: "1px solid rgba(199, 244, 91, 0.12)", paddingTop: "12px" }),
                     }}
                   >
-                    <strong style={{ display: "block", fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--accent)", marginBottom: "4px" }}>{office.label}</strong>
+                    <strong style={{ display: "block", fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--accent-text)", marginBottom: "4px" }}>{office.label}</strong>
                     <span style={{ fontSize: "13.5px", lineHeight: "1.4", opacity: 0.95 }}>{formatAddress(office)}</span>
                   </div>
                 ))}

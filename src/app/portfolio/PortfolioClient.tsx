@@ -33,14 +33,8 @@ export default function PortfolioClient() {
               style={{ ["--reveal-delay" as string]: `${(i % 2) * 0.1}s` }}
             >
               <div className="portfolio__media">
-                {site.video ? (
-                  <video src={site.video} autoPlay loop muted playsInline aria-label={`${site.name} website`} />
-                ) : (
-                  site.image && (
-                    <Image src={site.image} alt={`${site.name} website`} fill sizes="(max-width: 900px) 92vw, 46vw" style={{ objectFit: "cover", objectPosition: "top" }} />
-                  )
-                )}
-                {site.isMover && <span className="portfolio__badge">Moving company</span>}
+                <Image src={site.image} alt={`${site.name} website`} fill sizes="(max-width: 900px) 92vw, 46vw" style={{ objectFit: "cover", objectPosition: "top" }} />
+                <span className="portfolio__badge">Moving company</span>
               </div>
               <div className="portfolio__body">
                 <div>

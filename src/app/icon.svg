@@ -4,15 +4,15 @@
   </defs>
   <rect x="112" y="72" width="368" height="246" rx="22" fill="#fff"/>
   <path d="M118 256H474V296Q474 314 456 314H136Q118 314 118 296Z" fill="url(#d)"/>
-  <path d="M114 256H478" stroke="#0c0c0d" stroke-width="12"/>
-  <rect x="112" y="72" width="368" height="246" rx="22" stroke="#0c0c0d" stroke-width="18"/>
-  <path d="M176 214L244 160L286 192L378 120" stroke="#0c0c0d" stroke-width="22"/>
-  <path d="M336 112L398 104L392 166Z" fill="#0c0c0d" stroke="#0c0c0d" stroke-width="10"/>
-  <path d="M480 146H590Q608 146 619 160L667 226Q676 238 676 254V318H480Z" fill="#fff" stroke="#0c0c0d" stroke-width="18"/>
-  <path d="M504 172H584Q592 172 597 179L634 232H504Z" fill="#0c0c0d"/>
-  <rect x="100" y="310" width="592" height="22" rx="11" fill="#0c0c0d"/>
-  <path d="M148 322A58 58 0 0 1 264 322" fill="#fff" stroke="#0c0c0d" stroke-width="16"/>
-  <path d="M528 322A58 58 0 0 1 644 322" fill="#fff" stroke="#0c0c0d" stroke-width="16"/>
-  <circle cx="206" cy="340" r="48" fill="#0c0c0d"/><circle cx="206" cy="340" r="20" fill="#fff"/><circle cx="206" cy="340" r="7" fill="#0c0c0d"/>
-  <circle cx="586" cy="340" r="48" fill="#0c0c0d"/><circle cx="586" cy="340" r="20" fill="#fff"/><circle cx="586" cy="340" r="7" fill="#0c0c0d"/>
+  <path d="M114 256H478" stroke="#111820" stroke-width="12"/>
+  <rect x="112" y="72" width="368" height="246" rx="22" stroke="#111820" stroke-width="18"/>
+  <path d="M176 214L244 160L286 192L378 120" stroke="#111820" stroke-width="22"/>
+  <path d="M336 112L398 104L392 166Z" fill="#111820" stroke="#111820" stroke-width="10"/>
+  <path d="M480 146H590Q608 146 619 160L667 226Q676 238 676 254V318H480Z" fill="#fff" stroke="#111820" stroke-width="18"/>
+  <path d="M504 172H584Q592 172 597 179L634 232H504Z" fill="#111820"/>
+  <rect x="100" y="310" width="592" height="22" rx="11" fill="#111820"/>
+  <path d="M148 322A58 58 0 0 1 264 322" fill="#fff" stroke="#111820" stroke-width="16"/>
+  <path d="M528 322A58 58 0 0 1 644 322" fill="#fff" stroke="#111820" stroke-width="16"/>
+  <circle cx="206" cy="340" r="48" fill="#111820"/><circle cx="206" cy="340" r="20" fill="#fff"/><circle cx="206" cy="340" r="7" fill="#111820"/>
+  <circle cx="586" cy="340" r="48" fill="#111820"/><circle cx="586" cy="340" r="20" fill="#fff"/><circle cx="586" cy="340" r="7" fill="#111820"/>
 </svg>
