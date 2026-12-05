@@ -126,8 +126,8 @@ website structure; "the quotation form is very important".
     4.6★ / 113 reviews) and its crop `prince-asong-reviews.png`.
   - Great Movers LLC website: https://greatmoverllc.com/ (`public/websites/great-movers.jpg`) and its
     instant quote form (`public/websites/great-movers-quote-form.png`). Screenshots taken 2026-12-05.
-  - Testimonial videos: Prince Asong, A & B Locksmith (Brent). The Folks Lock & Key video was removed
-    (owner, 2026-12-05: "that video does not belong here").
+  - Testimonial videos: Prince Asong only. Folks Lock & Key and A & B Locksmith videos were removed
+    (owner, 2026-12-05) — moving-company owners only.
 
 ## Open questions
 - Media still needed: Great Movers testimonial video, LSA campaign screenshots and verified results

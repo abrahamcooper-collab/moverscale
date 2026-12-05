@@ -5,19 +5,17 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 import ScrollRevealText from "./ScrollRevealText";
 import BusinessName from "./BusinessName";
 
-// Prince Asong (a moving company owner) leads. TODO(owner): add the Great Movers video testimonial.
+// Moving-company owners only (owner, 2026-12-05). TODO(owner): add the Great Movers video testimonial.
 const TESTIMONIALS = [
   {
     id: "prince",
     author: "Prince Asong - Prince Asong Moving Owner",
     videoSrc: "/prince.mp4",
   },
-  {
-    id: "brent",
-    author: "Brent Hilliard - A & B Locksmith Owner",
-    videoSrc: "https://ik.imagekit.io/j6u2tyqiv/upscalers/A_BLOCKSMITH.mp4",
-  },
 ];
+
+/* Prev/next arrows only make sense with more than one video. */
+const HAS_MULTIPLE = TESTIMONIALS.length > 1;
 
 export default function VideoTestimonial() {
   const { containerRef, isVisible } = useScrollReveal();
@@ -119,16 +117,18 @@ export default function VideoTestimonial() {
       </div>
       <div data-index="0" className={`video-testimonial__panel reveal-up ${isVisible(0) ? "is-visible" : ""}`}>
         <div className="vt-slider">
-          <button
-            type="button"
-            onClick={handlePrev}
-            className="vt-slider__btn vt-slider__btn--prev"
-            aria-label="Previous feedback video"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
+          {HAS_MULTIPLE && (
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="vt-slider__btn vt-slider__btn--prev"
+              aria-label="Previous feedback video"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          )}
 
           {/* Center: vertical video player */}
           <div className="vt-slider__center">
@@ -181,16 +181,18 @@ export default function VideoTestimonial() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleNext}
-            className="vt-slider__btn vt-slider__btn--next"
-            aria-label="Next feedback video"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+          {HAS_MULTIPLE && (
+            <button
+              type="button"
+              onClick={handleNext}
+              className="vt-slider__btn vt-slider__btn--next"
+              aria-label="Next feedback video"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
     </section>
